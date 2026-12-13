@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | عقار</title><meta name="robots" content="noindex">
+<script>(function(){try{var t=localStorage.getItem("aqar_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23168B45%27/%3E%3Crect x=%279%27 y=%276%27 width=%2714%27 height=%2720%27 rx=%272%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+<section id="login" class="login-wrap">
+  <form id="login-form" class="login-card" novalidate>
+    <img src="assets/images/logo.jpg" alt="شعار عقار" width="110" height="110">
+    <h1>دخول الإدارة</h1>
+    <p class="muted">نسخة تجريبية: كلمة المرور محفوظة في الكود وليست حماية حقيقية.</p>
+    <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required autofocus><small class="err" id="login-err" role="alert"></small></div>
+    <button class="btn btn-primary btn-block" type="submit">دخول</button>
+    <a class="back" href="index.html">العودة للموقع</a>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <div id="scrim" class="scrim"></div>
+  <aside class="sidebar" aria-label="القائمة الجانبية">
+    <div class="brand"><span class="brand-mark" id="sb-mark"></span><span class="brand-text"><strong>عقار</strong><small>لوحة الوسيط</small></span></div>
+    <nav>
+      <button data-view="overview" id="n-overview"></button><button data-view="add" id="n-add"></button><button data-view="manage" id="n-manage"></button>
+      <a href="index.html" id="n-site"></a>
+      <button id="logout"></button>
+    </nav>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="side-toggle" aria-label="القائمة"></button>
+      <h1 id="page-title">نظرة عامة</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تفعيل الوضع الداكن"><span id="theme-icon">🌙</span></button>
+      <span class="proto-badge" title="البيانات محفوظة في متصفحك فقط">نسخة تجريبية · localStorage</span>
+    </header>
+    <main class="panel">
+      <section id="view-overview" class="view">
+        <div class="stats">
+          <div class="stat"><span class="stat-ic" id="i1"></span><div><small>إجمالي العقارات</small><strong id="st-total">0</strong></div></div>
+          <div class="stat"><span class="stat-ic ok" id="i2"></span><div><small>المتاحة</small><strong id="st-avail">0</strong></div></div>
+          <div class="stat"><span class="stat-ic bad" id="i3"></span><div><small>تم بيعها</small><strong id="st-sold">0</strong></div></div>
+          <div class="stat"><span class="stat-ic warn" id="i4"></span><div><small>تم تأجيرها</small><strong id="st-rent">0</strong></div></div>
+        </div>
+        <div class="box"><div class="box-head"><h2>أحدث العقارات</h2><button class="btn btn-ghost btn-sm" id="reset-demo" type="button">استعادة البيانات التجريبية</button></div>
+          <div class="table-wrap"><table><thead><tr><th>الكود</th><th>العقار</th><th>السعر</th><th>الحالة</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+        <p class="muted note">⚠ البيانات تُحفظ في localStorage الخاص بمتصفحك فقط (نموذج أولي). غير مشفرة وغير مشتركة بين الأجهزة، ويجب استبدالها بقاعدة بيانات وخادم حقيقيين قبل الإطلاق.</p>
+      </section>
+
+      <section id="view-add" class="view" hidden>
+        <form id="prop-form" class="box form-grid" novalidate>
+          <div class="field"><label for="f-code">كود العقار (تلقائي)</label><input id="f-code" name="code" readonly></div>
+          <div class="field"><label for="f-title">عنوان العقار</label><input id="f-title" name="title" required maxlength="90"></div>
+          <div class="field"><label for="f-type">نوع العقار</label><select id="f-type" name="type"><option value="apartment">شقة</option><option value="villa">فيلا</option><option value="land">أرض</option><option value="commercial">محل تجاري</option><option value="office">مكتب إداري</option></select></div>
+          <div class="field"><label for="f-deal">بيع أو إيجار</label><select id="f-deal" name="deal"><option value="sale">للبيع</option><option value="rent">للإيجار (شهرياً)</option></select></div>
+          <div class="field"><label for="f-price">السعر (ج.م)</label><input id="f-price" name="price" type="number" min="1" inputmode="numeric" required></div>
+          <div class="field"><label for="f-location">الموقع</label><input id="f-location" name="location" list="locs" required><datalist id="locs"><option>التجمع الخامس</option><option>العاصمة الإدارية</option><option>الشيخ زايد</option><option>6 أكتوبر</option><option>المعادي</option><option>مدينة نصر</option></datalist></div>
+          <div class="field"><label for="f-area">المساحة (م²)</label><input id="f-area" name="area" type="number" min="1" inputmode="numeric" required></div>
+          <div class="field"><label for="f-rooms">غرف النوم</label><input id="f-rooms" name="rooms" type="number" min="0" value="0" inputmode="numeric"></div>
+          <div class="field"><label for="f-baths">الحمامات</label><input id="f-baths" name="baths" type="number" min="0" value="0" inputmode="numeric"></div>
+          <div class="field"><label for="f-status">حالة التوفر</label><select id="f-status" name="status"><option value="available">متاح</option><option value="sold">تم البيع</option><option value="rented">تم التأجير</option></select></div>
+          <div class="field full"><label for="f-desc">الوصف</label><textarea id="f-desc" name="description" rows="4" required></textarea></div>
+          <div class="field full"><label for="files">صور العقار (حتى 6 – الأولى هي الرئيسية)</label>
+            <input id="files" type="file" accept="image/*" multiple>
+            <div class="url-row"><input id="img-url" type="url" placeholder="أو الصق رابط صورة https://..." dir="ltr"><button id="add-url" type="button" class="btn btn-ghost">إضافة</button></div>
+            <small class="err" id="img-err" role="alert"></small><div id="previews" class="previews"></div></div>
+          <div class="form-actions full"><button class="btn btn-primary btn-lg" type="submit"><span id="submit-label">حفظ العقار</span></button><button class="btn btn-ghost btn-lg" type="button" id="cancel-edit" hidden>إلغاء التعديل</button></div>
+        </form>
+      </section>
+
+      <section id="view-manage" class="view" hidden>
+        <div class="box">
+          <div class="toolbar"><div class="field"><label for="q" class="sr-only">بحث بالكود</label><input id="q" type="search" placeholder="ابحث بكود العقار (مثال: AQR-1001)"></div><button class="btn btn-primary" data-view="add" id="new-btn" type="button"></button></div>
+          <div class="table-wrap" id="table-wrap"><table><thead><tr><th>الكود</th><th>العقار</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div class="empty" id="manage-empty" hidden><h3>لا توجد نتائج</h3><p>لا يوجد عقار بهذا الكود.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  const set = (id, ic, txt) => document.getElementById(id).innerHTML = icon(ic) + (txt ? ' ' + txt : '');
+  set('sb-mark','building'); set('n-overview','dash','نظرة عامة'); set('n-add','plus','إضافة عقار'); set('n-manage','list','إدارة العقارات');
+  set('n-site','home','العودة للموقع'); set('logout','logout','تسجيل الخروج'); set('side-toggle','menu'); set('new-btn','plus','عقار جديد');
+  set('i1','building'); set('i2','check'); set('i3','lock'); set('i4','hash');
+</script>
+<script src="js/admin.js"></script>
+<script src="js/theme.js"></script>
+</body></html>

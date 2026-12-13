@@ -1,0 +1,74 @@
+/* Aqar – breakpoints for public pages (tablet ≥640, desktop ≥900) */
+@media (min-width: 640px) {
+  .hide-sm {
+    display: inline-flex !important;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .filters-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .contact-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-in {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .specs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .menu-btn {
+    display: none;
+  }
+  .main-nav {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    gap: 22px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .main-nav a {
+    padding: 6px 0;
+    border: 0;
+  }
+  .header-in {
+    gap: 28px;
+  }
+  .main-nav {
+    margin-inline-end: auto;
+    margin-inline-start: 24px;
+  }
+  .hero {
+    padding: 56px 0 24px;
+  }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cat-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .detail-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+  .info {
+    position: sticky;
+    top: 90px;
+  }
+  .section {
+    padding: 56px 0;
+  }
+  .fab {
+    inset-inline-end: auto;
+    inset-inline-start: 24px;
+  }
+}
